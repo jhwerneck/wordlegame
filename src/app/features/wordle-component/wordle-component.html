@@ -1,0 +1,33 @@
+<div>
+  <h1>Wordle Game</h1>
+  <p>Guess the 5-letter word!</p>
+  <p>Attempts left: {{attempts}}</p>
+</div>
+<div>
+  <form [formGroup]="attemptForm">
+    <div formArrayName="row">
+     @for (row of rows.controls; track row; let i = $index) {
+      <div [formGroupName]="i" class="row">
+        <mat-form-field class="space-inputs" >
+          <input pattern="[A-Za-z]" maxlength="1" matInput type="text" [formControlName]="1" (change)="onLetterChange(i)" [ngClass]="newWord[i] && newWord[i].length === 5 ? wordChecker[i][0].color : ''">
+        </mat-form-field>
+        <mat-form-field class="space-inputs" >
+          <input pattern="[A-Za-z]" maxlength="1" matInput type="text" [formControlName]="2" (change)="onLetterChange(i)" [ngClass]="newWord[i] && newWord[i].length === 5 ? wordChecker[i][1].color : ''">
+        </mat-form-field>
+        <mat-form-field class="space-inputs" >
+          <input pattern="[A-Za-z]" maxlength="1" matInput type="text" [formControlName]="3" (change)="onLetterChange(i)" [ngClass]="newWord[i] && newWord[i].length === 5 ? wordChecker[i][2].color : ''">
+        </mat-form-field>
+        <mat-form-field class="space-inputs" >
+          <input pattern="[A-Za-z]" maxlength="1" matInput type="text" [formControlName]="4" (change)="onLetterChange(i)" [ngClass]="newWord[i] && newWord[i].length === 5 ? wordChecker[i][3].color : ''">
+        </mat-form-field>
+        <mat-form-field class="space-inputs" >
+          <input pattern="[A-Za-z]" maxlength="1" matInput type="text" [formControlName]="5" (change)="onLetterChange(i)" [ngClass]="newWord[i] && newWord[i].length === 5 ? wordChecker[i][4].color : ''">
+        </mat-form-field>
+      </div>
+    }
+    </div>
+  </form>
+  <div class="example-button-row">
+    <button matButton="filled" [disabled]="attempts !== 0" (click)="resetGame()">Basic</button>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+.space-inputs{
+  padding-right: 16px;
+  width: 100px;
+}
+
+.green{
+  background-color: lightgreen !important;
+}
+
+.red{
+  background-color: lightcoral !important;
+}
+
+.yellow{
+  background-color: lightyellow !important;
+}
+
+.example-button-row {
+  max-width: 600px;
+}
